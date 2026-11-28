@@ -26,10 +26,12 @@ export default function SplitBillsScreen() {
   const toast = useToast()
   const bills = useApiQuery(["split-bills"], (signal) => splitService.list(signal))
   const balances = useApiQuery(["split-balances"], (signal) => splitService.balances(signal))
+  const owed = useApiQuery(["split-owed"], (signal) => splitService.owed(signal))
   const [busy, setBusy] = useState<string | null>(null)
   const reload = useCallback(() => {
     bills.reload()
     balances.reload()
+    owed.reload()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -85,6 +87,32 @@ export default function SplitBillsScreen() {
           title="Todavía no divides ninguna cuenta"
           message="Crea una aquí o abre un gasto y toca «Dividir este gasto». Te dejamos el recordatorio listo para WhatsApp."
         />
+      ) : null}
+      {owed.data && owed.data.some((o) => !o.settled) ? (
+        <Card className="gap-1 p-5">
+          <Text weight="semibold" className="text-[15px]">En cuentas de tus amigos</Text>
+          {owed.data
+            .filter((o) => !o.settled)
+            .map((o) => (
+              <View key={o.partId} className="gap-2 border-t border-border py-3">
+                <View>
+                  <Text weight="semibold" className="text-sm">{o.title}</Text>
+                  <Text tone="muted" className="text-[13px]">
+                    {o.kind === "I_OWE" ? `Le debes ${formatSoles(o.amount)} a ${o.ownerName}` : `${o.ownerName} te debe ${formatSoles(o.amount)}`}
+                  </Text>
+                </View>
+                <Button
+                  label={o.kind === "I_OWE" ? (o.canNudge ? "Ya le pagué" : "Avisado hoy") : o.canNudge ? "Recordarle" : "Recordado hoy"}
+                  variant="outline"
+                  disabled={!o.canNudge}
+                  loading={busy === `owed-${o.partId}`}
+                  onPress={() =>
+                    void act(`owed-${o.partId}`, () => splitService.nudge(o.partId), o.kind === "I_OWE" ? `Le avisamos a ${o.ownerName}` : `Le recordamos a ${o.ownerName}`)
+                  }
+                />
+              </View>
+            ))}
+        </Card>
       ) : null}
       {balances.data && balances.data.length > 0 ? <Balances balances={balances.data} /> : null}
       {open.length > 0 ? (

@@ -1,6 +1,7 @@
 import { Share, View } from "react-native"
 import QRCode from "react-native-qrcode-svg"
 import { Share2 } from "lucide-react-native"
+import { InviteFriendsButton } from "@/components/social/InviteFriendsSheet"
 import { Button } from "@/components/ui/Button"
 import { Card } from "@/components/ui/Card"
 import { Text } from "@/components/ui/Text"
@@ -11,6 +12,8 @@ import { usePalette } from "@/theme/palette"
  * Como se entra a la sala: el QR abre la sala en la web (laptop o celular sin la
  * app) y la app lo reconoce al escanearlo; el codigo se puede dictar o compartir.
  */
+const INVITE_GAME = { race: "RACE", updown: "UPDOWN", portfolio: "PORTFOLIO" } as const
+
 export function RoomCodeCard({ game, code }: { game: RoomGame; code: string }) {
   const colors = usePalette()
   const url = roomJoinUrl(game, code)
@@ -32,8 +35,9 @@ export function RoomCodeCard({ game, code }: { game: RoomGame; code: string }) {
       >
         {code}
       </Text>
-      <View className="w-full">
+      <View className="w-full gap-2">
         <Button label="Compartir código" variant="outline" onPress={share} />
+        <InviteFriendsButton game={INVITE_GAME[game]} code={code} />
       </View>
       <View className="flex-row items-center gap-1.5">
         <Share2 size={14} color={colors.mutedForeground} />

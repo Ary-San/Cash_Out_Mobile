@@ -90,7 +90,7 @@ export default function ShortcutScreen() {
   }
 
   return (
-    <Screen back title="Atajo de iPhone" subtitle="Cuando pagas con Apple Pay, un atajo avisa a Cash-Out y el pago aparece en Movimientos para que lo confirmes.">
+    <Screen back title="Atajo de iPhone" subtitle="Cuando pagas con Apple Pay, un atajo avisa a Cash-Out y el pago se registra solo en Movimientos. Si algo no cuadra, lo editas o lo eliminas.">
       {status.error && !data ? (
         <ErrorState error={status.error} onRetry={status.reload} />
       ) : !data ? (

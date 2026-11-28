@@ -1,4 +1,5 @@
 import { api, http } from "@/api/client"
+import { unregisterPush } from "@/lib/push"
 import { ApiError } from "@/api/errors"
 import { tokenStore } from "@/api/tokenStore"
 import { USE_MOCKS } from "@/config"
@@ -71,6 +72,8 @@ export const authService = {
 
   async logout(): Promise<void> {
     const refreshToken = tokenStore.getRefreshToken()
+    // Antes de cerrar la sesion: este celular deja de recibir las notificaciones de la cuenta.
+    await unregisterPush()
     try {
       if (refreshToken && !USE_MOCKS) {
         await http.post("/auth/logout", { refreshToken }, { skipAuthRefresh: true })

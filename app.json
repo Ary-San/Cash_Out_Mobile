@@ -22,10 +22,9 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.USE_BIOMETRIC",
-        "android.permission.USE_FINGERPRINT",
-        "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT"
-      ]
+      ],
+      "package": "com.cashout.mobile"
     },
     "web": {
       "output": "static",
@@ -56,7 +55,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Cash-Out usa tus fotos solo para la foto de tu perfil.",
-          "cameraPermission": false,
+          "cameraPermission": "Cash-Out usa la cámara para fotografiar tus boletas y vouchers.",
           "microphonePermission": false
         }
       ],
@@ -70,7 +69,13 @@
       "expo-font",
       "expo-image",
       "expo-web-browser",
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "color": "#3f4058"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

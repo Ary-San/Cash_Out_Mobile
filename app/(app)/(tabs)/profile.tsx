@@ -50,14 +50,14 @@ export default function ProfileScreen() {
 
   const gmailState = gmail.data
   const gmailDescription = !gmailState
-    ? "Tus consumos del BCP llegan solos a Movimientos"
+    ? "Tus consumos del banco llegan solos a Movimientos"
     : !gmailState.available
       ? "No disponible en este servidor por ahora"
       : gmailState.connected
         ? gmailState.status === "EXPIRED"
           ? "Google ya no da permiso: vuelve a conectarlo"
-          : `Gmail · última lectura ${gmailState.lastCheckedAt ? formatDateTime(gmailState.lastCheckedAt) : "pendiente"}`
-        : "Conecta Gmail para traer tus consumos del BCP"
+          : `Última lectura: ${gmailState.lastCheckedAt ? formatDateTime(gmailState.lastCheckedAt) : "pendiente"}`
+        : "Conecta Gmail para traer tus consumos del banco"
   const gmailStatus = gmailState?.available
     ? { label: gmailState.connected ? (gmailState.status === "EXPIRED" ? "Reconectar" : "Conectado") : "Sin conectar", on: gmailState.connected && gmailState.status !== "EXPIRED" }
     : undefined
@@ -86,10 +86,13 @@ export default function ProfileScreen() {
 
         <SettingsGroup title="Cuenta">
           <SettingsRow first icon={UserRound} label="Datos personales" description="Nombre, foto y fecha de nacimiento" onPress={() => router.push("/settings/details")} />
+        </SettingsGroup>
+
+        <SettingsGroup title="Seguridad">
           {user.googleOnly ? (
-            <SettingsRow icon={KeyRound} label="Contraseña" description="Tu cuenta está vinculada a Google: entras con ella." status={{ label: "Google", on: false }} />
+            <SettingsRow first icon={KeyRound} label="Contraseña" description="Tu cuenta está vinculada a Google: entras con ella." status={{ label: "Google", on: false }} />
           ) : (
-            <SettingsRow icon={KeyRound} label="Contraseña" description="Al cambiarla, se cierran tus otras sesiones" onPress={() => router.push("/settings/password")} />
+            <SettingsRow first icon={KeyRound} label="Contraseña" description="Al cambiarla, se cierran tus otras sesiones" onPress={() => router.push("/settings/password")} />
           )}
           {user.googleOnly ? null : (
             <SettingsRow
@@ -113,18 +116,18 @@ export default function ProfileScreen() {
           <SettingsGroup title="Registro automático">
             <SettingsRow first icon={Mail} label="Correos del banco" description={gmailDescription} status={gmailStatus} onPress={() => router.push("/settings/gmail")} />
             <SettingsRow
+              icon={MessageCircle}
+              label="WhatsApp"
+              description={whatsapp.data?.linked && whatsapp.data.phone ? `Anotas escribiendo desde ${whatsapp.data.phone}` : "Escribe «taxi 12» por chat y se anota solo"}
+              status={whatsapp.data ? { label: whatsapp.data.linked ? "Vinculado" : "Sin vincular", on: whatsapp.data.linked } : undefined}
+              onPress={() => router.push("/settings/whatsapp")}
+            />
+            <SettingsRow
               icon={Smartphone}
               label="Atajo de iPhone"
               description="Registra tus pagos con Apple Pay"
-              status={token.data ? { label: token.data.active ? "Activo" : "Sin token", on: token.data.active } : undefined}
+              status={token.data ? { label: token.data.active ? "Activo" : "Sin configurar", on: token.data.active } : undefined}
               onPress={() => router.push("/settings/shortcut")}
-            />
-            <SettingsRow
-              icon={MessageCircle}
-              label="WhatsApp"
-              description={whatsapp.data?.linked ? `Anotas escribiendo desde ${whatsapp.data.phone}` : "Escribe «taxi 12» por chat y se anota solo"}
-              status={whatsapp.data ? { label: whatsapp.data.linked ? "Vinculado" : "Sin vincular", on: whatsapp.data.linked } : undefined}
-              onPress={() => router.push("/settings/whatsapp")}
             />
           </SettingsGroup>
         ) : null}

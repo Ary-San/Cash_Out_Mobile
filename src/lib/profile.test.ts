@@ -10,8 +10,10 @@ describe("perfil", () => {
   })
 
   it("la lectura del mes se cuenta en una frase", () => {
-    expect(scanMessage({ read: 0, added: 0 })).toBe("No encontramos correos de consumo del BCP este mes.")
-    expect(scanMessage({ read: 1, added: 0 })).toBe("Revisamos 1 correo del BCP de este mes: no hay movimientos nuevos.")
-    expect(scanMessage({ read: 9, added: 2 })).toBe("Revisamos 9 correos del BCP de este mes: 2 movimientos nuevos en Movimientos.")
+    expect(scanMessage({ read: 0, added: 0 })).toBe("No encontramos avisos del BCP nuevos este mes.")
+    expect(scanMessage({ read: 1, added: 0 })).toBe("Revisamos 1 aviso del BCP de este mes: no hay movimientos nuevos.")
+    expect(scanMessage({ read: 9, added: 2 })).toBe("Revisamos 9 avisos del BCP de este mes: 2 movimientos nuevos registrados en Movimientos.")
+    // Lo lento (otros bancos, recibos) sigue en segundo plano y avisa en la campanita.
+    expect(scanMessage({ read: 9, added: 2, background: true })).toContain("te avisamos en la campanita")
   })
 })

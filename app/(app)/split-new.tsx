@@ -14,7 +14,9 @@ import { useToast } from "@/components/ui/Toast"
 import { todayIso } from "@/lib/dates"
 import { formatSoles } from "@/lib/format"
 import { previewMyShare } from "@/lib/splits"
+import { friendService } from "@/services/friendService"
 import { splitService } from "@/services/splitService"
+import { useApiQuery } from "@/hooks/useApiQuery"
 import { usePalette } from "@/theme/palette"
 import type { ExpenseCategory } from "@/types/movements"
 import type { SplitMode } from "@/types/splits"
@@ -31,6 +33,8 @@ const WHO: { value: "me" | "other"; label: string }[] = [
 
 interface Person {
   key: number
+  /** Un amigo de la app: ve su parte en su app. */
+  friendUserId?: number
   name: string
   phone: string
   value: string
@@ -60,6 +64,8 @@ export default function NewSplitScreen() {
   })
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const friends = useApiQuery(["friends"], (signal) => friendService.list(signal))
+  const friendList = friends.data?.friends ?? []
 
   const paidByMe = expenseId !== undefined || who === "me"
   const totalNumber = toNumber(total)
@@ -83,6 +89,7 @@ export default function NewSplitScreen() {
         mode,
         includeMe: paidByMe ? includeMe : true,
         people: people.map((p) => ({
+          friendUserId: p.friendUserId,
           name: p.name.trim(),
           phone: p.phone.trim() || undefined,
           amount: mode === "AMOUNT" ? toNumber(p.value) : undefined,
@@ -125,7 +132,32 @@ export default function NewSplitScreen() {
         <Text weight="semibold" className="text-[15px]">Con quiénes</Text>
         {people.map((person, index) => (
           <View key={person.key} className={`gap-2 ${index > 0 ? "border-t border-border pt-4" : ""}`}>
-            <Field label={`Persona ${index + 1}`} placeholder="Nombre" maxLength={60} value={person.name} onChangeText={(name) => change(person.key, { name })} />
+            {friendList.length > 0 ? (
+              <View role="radiogroup" aria-label={`Quién es la persona ${index + 1}`} className="flex-row flex-wrap gap-2">
+                {friendList.map((f) => {
+                  const on = person.friendUserId === f.userId
+                  return (
+                    <Pressable
+                      key={f.userId}
+                      role="radio"
+                      aria-checked={on}
+                      onPress={() => change(person.key, on ? { friendUserId: undefined, name: "" } : { friendUserId: f.userId, name: f.name })}
+                      className={`min-h-9 justify-center rounded-full border px-3 ${on ? "border-primary bg-primary" : "border-border"}`}
+                    >
+                      <Text tone={on ? "inverse" : "default"} className="text-[13px]">{f.name}</Text>
+                    </Pressable>
+                  )
+                })}
+              </View>
+            ) : null}
+            <Field
+              label={`Persona ${index + 1}${person.friendUserId ? " (amigo en Cash-Out)" : ""}`}
+              placeholder="Nombre"
+              maxLength={60}
+              value={person.name}
+              editable={!person.friendUserId}
+              onChangeText={(name) => change(person.key, { name })}
+            />
             <Field
               label={`WhatsApp de ${person.name.trim() || `la persona ${index + 1}`} (opcional)`}
               placeholder="987654321"

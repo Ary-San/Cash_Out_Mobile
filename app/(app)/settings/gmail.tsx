@@ -20,8 +20,8 @@ import { autoRegisterService } from "@/services/autoRegisterService"
 import { usePalette } from "@/theme/palette"
 
 const PRIVACY = [
-  "Solo leemos los correos de los bancos, nunca el resto de tu bandeja.",
-  "No guardamos el correo: solo el monto, el comercio y la hora del consumo.",
+  "Leemos los avisos de tus bancos y, para saber qué compraste, el recibo del comercio de ese mismo pago. Nunca el resto de tu bandeja.",
+  "No guardamos el correo: solo el monto, el comercio, lo que compraste y la hora.",
   "Puedes desconectarlo aquí o desde tu cuenta de Google cuando quieras.",
   "¿Tus avisos llegan a otro correo? Cámbialo a tu Gmail en la app de tu banco.",
 ]
@@ -167,7 +167,7 @@ export default function GmailScreen() {
   const live = Boolean(data?.connected && !expired)
 
   return (
-    <Screen back title="Correos del banco" subtitle="Conecta tu Gmail y cada consumo que te avise el BCP aparece en Movimientos para que lo confirmes.">
+    <Screen back title="Correos del banco" subtitle="Conecta tu Gmail y cada consumo que te avise tu banco se registra solo en Movimientos. Si algo no cuadra, lo editas o lo eliminas.">
       {status.error && !data ? (
         <ErrorState error={status.error} onRetry={reload} />
       ) : !data ? (

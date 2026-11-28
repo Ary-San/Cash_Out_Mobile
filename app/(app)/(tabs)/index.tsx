@@ -133,6 +133,21 @@ export default function SummaryScreen() {
         </Card>
       </Pressable>
 
+      <View className="flex-row gap-3">
+        <Pressable role="link" aria-label="Tu mes en Cash-Out: tus cifras y un resumen escrito" onPress={() => router.push("/recap")} className="flex-1 active:opacity-80">
+          <Card className="min-h-16 gap-1 py-3">
+            <Text weight="semibold" className="text-sm">Tu mes</Text>
+            <Text tone="muted" className="text-xs">Resumen escrito para ti</Text>
+          </Card>
+        </Pressable>
+        <Pressable role="link" aria-label="Suscripciones: cuánto se te va al mes" onPress={() => router.push("/subscriptions")} className="flex-1 active:opacity-80">
+          <Card className="min-h-16 gap-1 py-3">
+            <Text weight="semibold" className="text-sm">Suscripciones</Text>
+            <Text tone="muted" className="text-xs">Cuánto se te va al mes</Text>
+          </Card>
+        </Pressable>
+      </View>
+
       {isNew ? <FirstSteps /> : null}
 
       {!isNew && monthError ? <ErrorState error={monthError} onRetry={() => { current.reload(); previous.reload() }} /> : null}

@@ -47,3 +47,7 @@ example
 
 # graphify
 graphify-out/
+
+# Firebase para las notificaciones push (va como archivo en EAS, no en el repo)
+google-services.json
+GoogleService-Info.plist

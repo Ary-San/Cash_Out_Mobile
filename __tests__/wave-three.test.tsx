@@ -8,8 +8,9 @@ import type { SplitBill } from "@/types/splits"
 import SplitBillsScreen from "../app/(app)/split-bills"
 import NewSplitScreen from "../app/(app)/split-new"
 
+jest.mock("@/services/friendService", () => ({ friendService: { list: jest.fn(() => Promise.resolve({ friends: [], incoming: [], outgoing: [] })) } }))
 jest.mock("@/services/splitService", () => ({
-  splitService: { list: jest.fn(), balances: jest.fn(), hint: jest.fn(), create: jest.fn(), setPaid: jest.fn(), setSettled: jest.fn(), remove: jest.fn() },
+  splitService: { owed: jest.fn(() => Promise.resolve([])), nudge: jest.fn(), list: jest.fn(), balances: jest.fn(), hint: jest.fn(), create: jest.fn(), setPaid: jest.fn(), setSettled: jest.fn(), remove: jest.fn() },
 }))
 const mockParams: { current: Record<string, string> } = { current: {} }
 jest.mock("expo-router", () => ({
@@ -28,8 +29,8 @@ const dinner: SplitBill = {
   id: 1, title: "Cena del sábado", category: "FOOD", categoryName: "Comida", total: 90, myShare: 30, paidByMe: true,
   date: "2026-11-21", expenseId: 5, settled: false, pending: 60,
   parts: [
-    { id: 11, name: "Luis", phone: "51987654321", share: 30, payer: false, status: "PENDING", paidAt: null, reminderUrl: "https://wa.me/51987654321?text=Hola" },
-    { id: 12, name: "Pedro", phone: null, share: 30, payer: false, status: "PAID", paidAt: "2026-11-22T10:00:00", reminderUrl: null },
+    { id: 11, name: "Luis", phone: "51987654321", share: 30, payer: false, status: "PENDING", paidAt: null, reminderUrl: "https://wa.me/51987654321?text=Hola", friend: false },
+    { id: 12, name: "Pedro", phone: null, share: 30, payer: false, status: "PAID", paidAt: "2026-11-22T10:00:00", reminderUrl: null, friend: false },
   ],
 }
 
@@ -49,7 +50,7 @@ describe("Ola 3 (app)", () => {
     api.list.mockResolvedValue([dinner])
     api.balances.mockResolvedValue([{ name: "Luis", phone: "51987654321", owesMe: 30, iOwe: 0, net: 30, bills: 1, reminderUrl: "https://wa.me/x" }])
     api.setPaid.mockResolvedValue(dinner)
-    const open = jest.spyOn(Linking, "openURL").mockResolvedValue(true)
+    const open = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined)
     await render(wrap(<SplitBillsScreen />))
 
     expect(await screen.findByText(/Te debe S\/\s?30\.00/)).toBeTruthy()

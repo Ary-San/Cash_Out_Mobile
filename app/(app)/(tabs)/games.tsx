@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Pressable, View } from "react-native"
 import { router } from "expo-router"
-import { ChartPie, Flag, ScanLine, TrendingUp, type LucideIcon } from "lucide-react-native"
+import { ChartPie, ChevronRight, Flag, ScanLine, TrendingUp, UsersRound, type LucideIcon } from "lucide-react-native"
 import { toApiError, userMessage } from "@/api/errors"
 import { Button } from "@/components/ui/Button"
 import { Card } from "@/components/ui/Card"
@@ -107,6 +107,19 @@ export default function GamesScreen() {
           <Text tone="muted" className="flex-1 text-xs">El QR lo muestra quien creó la sala, en su celular o en la pantalla de la laptop.</Text>
         </View>
       </Card>
+
+      <Pressable role="link" aria-label="Amigos: ranking de la semana, insignias y sus tarjetas" onPress={() => router.push("/friends")} className="active:opacity-80">
+        <Card className="min-h-14 flex-row items-center gap-3 py-3">
+          <View className="size-9 items-center justify-center rounded-xl bg-accent">
+            <UsersRound size={18} color={colors.accentInk} />
+          </View>
+          <View className="flex-1">
+            <Text weight="semibold" className="text-sm">Amigos</Text>
+            <Text tone="muted" className="text-xs">Ranking de la semana, insignias y sus tarjetas</Text>
+          </View>
+          <ChevronRight size={18} color={colors.mutedForeground} />
+        </Card>
+      </Pressable>
 
       <Text weight="medium" tone="muted" className="px-1 text-[11px] uppercase tracking-widest">Crear una sala</Text>
       {GAMES.map(({ game, icon: Icon, pitch, detail }) => (

@@ -16,6 +16,7 @@ import { OfflineBanner } from "@/components/ui/OfflineBanner"
 import { Text, Title } from "@/components/ui/Text"
 import { ToastProvider } from "@/components/ui/Toast"
 import { AuthProvider } from "@/contexts/AuthProvider"
+import { usePushNotifications } from "@/hooks/usePushNotifications"
 import { useAppLock } from "@/hooks/useAppLock"
 import { useAuth } from "@/hooks/useAuth"
 import { onReconnect } from "@/lib/network"
@@ -48,6 +49,8 @@ function RootNavigator() {
 
   // Sin red al abrir: la sesion guardada se restaura sola cuando vuelve.
   useEffect(() => (status === "unavailable" ? onReconnect(retryRestore) : undefined), [status, retryRestore])
+  // Antes de cualquier return: un hook no puede quedar condicionado.
+  usePushNotifications(status === "authenticated")
 
   if (!ready) return null
 

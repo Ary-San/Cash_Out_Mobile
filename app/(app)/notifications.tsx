@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Pressable, View } from "react-native"
 import { router } from "expo-router"
-import { Bell, PiggyBank, ShieldAlert, Target, TrendingUp, type LucideIcon } from "lucide-react-native"
+import { Bell, PiggyBank, ShieldAlert, Target, TrendingUp, UsersRound, type LucideIcon } from "lucide-react-native"
 import { Button } from "@/components/ui/Button"
 import { Card } from "@/components/ui/Card"
 import { Screen } from "@/components/ui/Screen"
@@ -17,6 +17,7 @@ import type { AppNotification } from "@/types/notifications"
 const ICONS: Record<AppNotification["type"], LucideIcon> = {
   BUDGET: PiggyBank,
   SECURITY: ShieldAlert,
+  SOCIAL: UsersRound,
   GOAL: Target,
   ORDER: TrendingUp,
   GENERAL: Bell,

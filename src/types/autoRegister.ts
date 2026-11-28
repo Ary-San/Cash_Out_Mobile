@@ -12,6 +12,8 @@ export interface GmailStatus {
 export interface GmailScanResult {
   read: number
   added: number
+  /** Seguimos con otros avisos y los recibos en segundo plano. */
+  background?: boolean
 }
 
 /** GET /ingest-token: el token del atajo de iPhone. */

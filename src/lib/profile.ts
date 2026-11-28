@@ -21,11 +21,12 @@ export function memberSince(createdAt: string): string {
 }
 
 /** Lo que encontro la lectura del mes, en una frase. */
-export function scanMessage({ read, added }: GmailScanResult): string {
-  if (read === 0) return "No encontramos correos de consumo del BCP este mes."
-  const mails = `Revisamos ${read} ${read === 1 ? "correo" : "correos"} del BCP de este mes`
-  if (added === 0) return `${mails}: no hay movimientos nuevos.`
-  return `${mails}: ${added} ${added === 1 ? "movimiento nuevo" : "movimientos nuevos"} en Movimientos.`
+export function scanMessage({ read, added, background }: GmailScanResult): string {
+  const later = background ? " Seguimos con otros bancos y los recibos: te avisamos en la campanita." : ""
+  if (read === 0) return `No encontramos avisos del BCP nuevos este mes.${later}`
+  const mails = `Revisamos ${read} ${read === 1 ? "aviso" : "avisos"} del BCP de este mes`
+  if (added === 0) return `${mails}: no hay movimientos nuevos.${later}`
+  return `${mails}: ${added} ${added === 1 ? "movimiento nuevo registrado" : "movimientos nuevos registrados"} en Movimientos.${later}`
 }
 
 export const DELETE_WORD = "ELIMINAR"
